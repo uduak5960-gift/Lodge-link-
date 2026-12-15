@@ -305,16 +305,18 @@ function toggleSave(i,btn){
 function toggleDrop(id){ let el=document.getElementById(id); let show = el.style.display=='block' ? 'none':'block'; document.querySelectorAll('.drop-menu').forEach(d=>d.style.display='none'); el.style.display=show; }
 function openPopup(i){ let L=lodges[i]; document.getElementById('pTitle').innerText=L.t; document.getElementById('pPrice').innerText=L.p; document.getElementById('pDesc').innerText=L.a+" • More views of this SAME house — different rooms, not the same 2 photos from card."; document.getElementById('pGrid').innerHTML = L.d.map(d=>`<div><span class="tag">${d[0]}</span><img src="${d[1]}"></div>`).join(""); document.getElementById('popup').style.display='block'; }
 function showPage(page){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('mainHeader').style.display = page==='home' ? '' : 'none';
-document.getElementById('welcome').style.display = page==='home' ? '' : 'none';
-  document.getElementById('page-'+page).classList.add('active');
-  document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));
-  document.getElementById('nav-'+page).classList.add('active');
-  if(page=='saved') renderSaved();
-  if(page=='trips') renderTrips();
-  window.scrollTo(0,0);
-  if(page=='profile') renderProfile();
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ let h=document.getElementById('mainHeader');
+ if(h) h.style.display = page==='home' ? 'flex' : 'none';
+ let w=document.getElementById('welcome');
+ if(w) w.style.display = page==='home' ? 'block' : 'none';
+ document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));
+ let target=document.getElementById(page+'Page');
+ if(target) target.classList.add('active');
+ if(page==='saved') renderSaved();
+ if(page==='trips') renderTrips();
+ if(page==='profile') renderProfile();
+ window.scrollTo(0,0);
 }
 let trips=[];
 try{trips=JSON.parse(localStorage.getItem('lodgelink_trips')||'[]')}catch(e){trips=[]}
