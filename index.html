@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LodgeLink - Home</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0A0A0A;color:white;padding:14px;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:#C9A227}
+.profile{width:38px;height:38px;border-radius:50%;background:#C9A227;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.hero{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid #C9A227}
+.hero img{width:100%;height:190px;object-fit:cover;display:block}
+.hero-text{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.search{background:#111111;border:1px solid #3A2E1A;border-radius:16px;padding:12px;margin-top:14px}
+label{font-size:12px;color:#E8C766;font-weight:700;display:block;margin:8px 0 5px}
+input{width:100%;padding:12px;border-radius:11px;border:2px solid #4A2C0A;background:#6B3F1D;color:white;outline:none}
+input::placeholder{color:#E8C9A0}
+.sbtn{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#C9A227,#E8C766);color:#000;font-weight:900;margin-top:12px}
+.filter-row{display:flex;gap:8px;margin:14px 0;overflow:auto}
+.filter-row button{white-space:nowrap;padding:9px 14px;border-radius:20px;border:1px solid #4A2C0A;background:#1A1A1A;color:white;cursor:pointer}
+.filter-row .active{background:#C9A227;color:#000;border-color:#C9A227;font-weight:900}
+.card{background:#111111;border:1px solid #3A2E1A;border-radius:18px;overflow:hidden;margin-bottom:14px}
+.imgs{display:flex;gap:6px;padding:8px;position:relative}
+.imgs div{flex:1;position:relative}
+.imgs img{width:100%;height:110px;object-fit:cover;border-radius:12px;display:block}
+.tag{position:absolute;top:6px;left:6px;background:#C9A227;color:#000;font-size:10px;font-weight:900;padding:3px 7px;border-radius:8px}
+.heart{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid #C9A227;color:white;font-size:18px;cursor:pointer;z-index:5}
+.heart.saved{background:#C9A227;color:#000}
+.body{padding:0 12px 12px}
+.price{color:#E8C766;font-weight:900;font-size:17px}
+.body h3{font-size:15px;margin:5px 0}
+.body p{font-size:12px;opacity:.7}
+.fac{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.fac span{font-size:11px;background:#1A1A1A;border:1px solid #4A2C0A;padding:4px 8px;border-radius:10px}
+.wbtn{display:block;text-align:center;background:#25D366;color:white;text-decoration:none;padding:11px;border-radius:11px;font-weight:900;font-size:13px}
+.dbtn{display:block;background:transparent;border:1px solid #C9A227;color:#E8C766;padding:10px;border-radius:11px;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer;width:100%}
+.drop{position:relative}
+.drop-menu{display:none;position:absolute;top:38px;left:0;width:200px;background:#1A1A1A;border:2px solid #C9A227;border-radius:14px;padding:8px;z-index:10}
+.drop-menu div{padding:10px;border-radius:10px;font-size:13px;cursor:pointer}
+.popup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:92%;max-width:360px;max-height:85vh;overflow:auto;background:#111111;border:2px solid #C9A227;border-radius:20px;padding:16px;z-index:30}
+.popup-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.popup-grid div{position:relative}
+.popup-grid img{width:100%;height:90px;object-fit:cover;border-radius:12px;display:block}
+.close{float:right;background:#C9A227;border:0;width:28px;height:28px;border-radius:50%;font-weight:900;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111111;border-top:1px solid #3A2E1A;display:flex;justify-content:space-around;padding:10px 0 14px;font-size:12px;font-weight:700;z-index:20}
+.nav div{text-align:center;opacity:.6;padding:4px 0;cursor:pointer}
+.nav .active{opacity:1;color:#E8C766}
+.nav svg{display:block;margin:0 auto 4px}
+.page{display:none}.page.active{display:block}
+.explore-card{background:#111111;border:1px solid #3A2E1A;border-radius:18px;overflow:hidden;margin-bottom:12px}
+.explore-card img{width:100%;height:140px;object-fit:cover;display:block}
+.explore-card .body{padding:12px}
+.landlord{display:flex;align-items:center;gap:10px;background:#111111;border:1px solid #3A2E1A;border-radius:14px;padding:10px;margin-bottom:10px}
+.landlord .av{width:42px;height:42px;border-radius:50%;background:#C9A227;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.tip{background:#111111;border-left:4px solid #C9A227;border-radius:12px;padding:12px;margin-bottom:10px}
+</style>
+  </head>
+  <body>
+<div id="toast" style="display:none;position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#C9A227;color:#000;padding:12px 18px;border-radius:12px;font-weight:900;font-size:13px;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.5)">Booked ✅</div>
+<div class="top" id="mainHeader">
+<div class="logo">LODGE<span>LINK</span></div>
+<div class="profile" id="avatar">P</div>
+</div>
+<p id="welcome" style="font-size:13px;opacity:.8;margin-top:6px">Find verified lodges in your city</p>
+
+<!-- ============ PAGE: HOME ============ -->
+<div id="page-home" class="page active">
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200">
+<div class="hero-text"><h2>Find Your Luxury Lodge</h2><p>Verified • No agent • Chat landlord direct</p></div>
+</div>
+<div class="search">
+<label>Location</label><input placeholder="e.g. Downtown, City Center...">
+<label>Your Budget</label><input placeholder="e.g. ₦250,000">
+<div style="display:flex;gap:8px">
+<div style="flex:1" class="drop"><label>Area</label><button style="width:100%;padding:11px;border-radius:11px;border:2px solid #4A2C0A;background:#6B3F1D;color:white;text-align:left" onclick="toggleDrop('areaDrop')">All Areas ▼</button><div class="drop-menu" id="areaDrop"><div>All Areas</div><div>Downtown</div><div>City Center</div><div>University Area</div><div>Quiet Residential</div><div>Suburbs</div></div></div>
+<div style="flex:1" class="drop"><label>Type</label><button style="width:100%;padding:11px;border-radius:11px;border:2px solid #4A2C0A;background:#6B3F1D;color:white;text-align:left" onclick="toggleDrop('typeDrop')">All Types ▼</button><div class="drop-menu" id="typeDrop"><div>All Types</div><div>Self-Contain</div><div>1 Bedroom</div><div>2 Bedroom</div><div>Single Room</div><div>Studio</div></div></div>
+</div>
+<button class="sbtn">Search Lodge →</button>
+</div>
+<div class="filter-row"><button class="active">All</button><button>Self-Contain</button><button>1 Bedroom</button><button>2 Bedroom</button><button>Single Room</button><button>Studio</button></div>
+<h3 style="margin-bottom:10px">Featured Apartments • 30 Lodges • Tap ❤️ to Save</h3>
+<div id="list"></div>
+</div>
+<!-- ============ PAGE: EXPLORE ============ -->
+<div id="page-explore" class="page">
+<h2 style="margin:14px 0 4px">Explore</h2>
+<p style="font-size:13px;opacity:.7;margin-bottom:14px">No be apartment list. Discover area, price, and trusted landlord.</p>
+<h3 style="margin:8px 0">Discover By Area</h3>
+<div class="explore-card"><img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=800"><div class="body"><h3>Downtown • Busy & Close</h3><p style="font-size:12px;opacity:.7">Market, office, road close. Price: ₦150k - ₦550k</p></div></div>
+<div class="explore-card"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800"><div class="body"><h3>University Area • For Students</h3><p style="font-size:12px;opacity:.7">Trek to school, cheap, shareable. Price: ₦140k - ₦400k</p></div></div>
+<div class="explore-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"><div class="body"><h3>Quiet Residential • Peace & Family</h3><p style="font-size:12px;opacity:.7">No noise, safe, good for family. Price: ₦160k - ₦500k</p></div></div>
+<h3 style="margin:14px 0 8px">Trusted Landlords</h3>
+<div class="landlord"><div class="av">M</div><div><b>Mr. Musa • Downtown</b><p style="font-size:12px;opacity:.7">⭐ 4.9 • 12 lodges • Verified</p></div><button style="margin-left:auto;background:#25D366;border:0;color:white;padding:8px 12px;border-radius:10px;font-weight:900">Chat</button></div>
+<div class="landlord"><div class="av">A</div><div><b>Madam Ada • University Area</b><p style="font-size:12px;opacity:.7">⭐ 4.8 • 8 lodges • Verified</p></div><button style="margin-left:auto;background:#25D366;border:0;color:white;padding:8px 12px;border-radius:10px;font-weight:900">Chat</button></div>
+<div class="landlord"><div class="av">J</div><div><b>Mr. John • Quiet Residential</b><p style="font-size:12px;opacity:.7">⭐ 5.0 • 5 lodges • Verified</p></div><button style="margin-left:auto;background:#25D366;border:0;color:white;padding:8px 12px;border-radius:10px;font-weight:900">Chat</button></div>
+<h3 style="margin:14px 0 8px">Lodge Tips — Before You Pay</h3>
+<div class="tip"><b>1. Always Inspect First</b><p style="font-size:12px;opacity:.7;margin-top:4px">No pay before you see house.</p></div>
+<div class="tip"><b>2. Check Water & Light</b><p style="font-size:12px;opacity:.7;margin-top:4px">Open tap, check meter. Ask neighbours.</p></div>
+<div class="tip"><b>3. No Agent Issue</b><p style="font-size:12px;opacity:.7;margin-top:4px">Chat landlord direct. No extra fee.</p></div>
+</div>
+
+<!-- ============ PAGE: SAVED ============ -->
+<div id="page-saved" class="page">
+<h2 style="margin:14px 0 4px">Saved Lodges ❤️</h2>
+<p style="font-size:13px;opacity:.7;margin-bottom:12px">Only saved lodges will show here.</p>
+<div id="savedList"></div>
+</div>
+
+<!-- ============ PAGE: TRIPS ============ -->
+<div id="page-trips" class="page">
+<h2 style="margin:14px 0 4px">My Trips 🧳</h2>
+<p style="font-size:13px;opacity:.7;margin-bottom:12px">Your inspections you book go show here. Book inspection from any lodge.</p>
+
+<div style="background:#111111;border:1px solid #3A2E1A;border-radius:16px;padding:12px;margin-bottom:14px">
+<label>Which Lodge You Wan Inspect?</label>
+<input id="tripLodge" placeholder="e.g. 1 Bedroom - City Center">
+<label>Your Name</label>
+<input id="tripName" placeholder="Your full name">
+<label>Inspection Date</label>
+<input id="tripDate" type="date" style="color-scheme:dark">
+<label>Your WhatsApp Number</label>
+<input id="tripPhone" placeholder="e.g. 0803...">
+<button class="sbtn" onclick="bookTrip()">Book Inspection →</button>
+</div>
+
+<h3 style="margin:8px 0">My Booked Inspections</h3>
+<div id="tripsList"></div>
+</div>
+         <!-- PROFILE CODE-->
+<div id="page-profile" class="page">
+  <div style="padding:20px 16px 0;display:flex;justify-content:space-between;align-items:center;">
+    <h2 style="margin:0;">Profile</h2>
+    
+  </div>
+  <div style="margin:20px 16px;background:#111;border:1px solid #222;border-radius:20px;padding:28px 16px;text-align:center;">
+    <div id="profileAvatar" style="width:88px;height:88px;border-radius:50%;background:#C9A227;color:#000;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;margin:0 auto;border:3px solid #2a2a2a;outline:2px solid #C9A227;">P</div>
+    <h3 id="profileName" style="margin:14px 0 4px;font-size:20px;">Guest User</h3>
+    <span id="profileBadge" style="background:#222;color:#aaa;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;">Guest Account</span>
+  </div>
+
+  <div style="display:flex;gap:12px;margin:0 16px;">
+    <div style="flex:1;background:#111;border:1px solid #222;border-radius:14px;padding:14px;text-align:center;"><b id="profileSavedCount" style="color:#C9A227;font-size:18px;">0</b><br><span style="color:#888;font-size:12px;">Saved Lodges</span></div>
+    <div style="flex:1;background:#111;border:1px solid #222;border-radius:14px;padding:14px;text-align:center;"><b id="profileTripsCount" style="color:#C9A227;font-size:18px;">0</b><br><span style="color:#888;font-size:12px;">lnspection Trips</span></div>
+    
+  </div>
+
+  <p style="margin:20px 16px 8px;color:#888;font-size:12px;font-weight:700;letter-spacing:1px;">ACCOUNT</p>
+  <div style="margin:0 16px;background:#111;border:1px solid #222;border-radius:16px;overflow:hidden;">
+    <div onclick="openSheet('editProfileSheet')" style="padding:15px;border-bottom:1px solid #222;cursor:pointer;">Edit Profile <span style="float:right;color:#888;">›</span></div>
+    <div onclick="openSheet('personalDetailsSheet')" style="padding:15px;border-bottom:1px solid #222;cursor:pointer;">Personal Details <span style="float:right;color:#888;">›</span></div>
+    <div onclick="openSheet('preferencesSheet')" style="padding:15px;cursor:pointer;">Preferences <span style="float:right;color:#888;">›</span></div>
+  </div>
+
+  <p style="margin:20px 16px 8px;color:#888;font-size:12px;font-weight:700;letter-spacing:1px;">SUPPORT</p>
+  <div style="margin:0 16px 30px;background:#111;border:1px solid #222;border-radius:16px;overflow:hidden;">
+    <div onclick="openSheet('helpSheet')" style="padding:15px;border-bottom:1px solid #222;cursor:pointer;">Help Center <span style="float:right;color:#888;">›</span></div>
+    <div onclick="openSheet('termsSheet')" style="padding:15px;border-bottom:1px solid #222;cursor:pointer;">Terms and Privacy <span style="float:right;color:#888;">›</span></div>
+    <div onclick="openSheet('aboutSheet')" style="padding:15px;cursor:pointer;">About LodgeLink <span style="float:right;color:#888;">›</span></div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET SYSTEM -->
+<div id="sheetOverlay" onclick="closeSheet()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:90;"></div>
+
+<div id="editProfileSheet" class="sheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-radius:20px 20px 0 0;padding:20px;z-index:100;max-height:75vh;overflow:auto;">
+  <div style="width:40px;height:4px;background:#333;border-radius:4px;margin:0 auto 16px;"></div>
+  <h3 style="margin:0;">Edit Profile</h3>
+  <p style="color:#888;font-size:13px;">Update your profile information.</p>
+  <label style="font-size:12px;color:#888;">Full Name</label>
+  <input id="editName" style="width:100%;padding:12px;background:#0f0f0f;border:1px solid #333;border-radius:10px;color:#fff;margin:6px 0 12px;">
+  <label style="font-size:12px;color:#888;">Phone Number</label>
+  <input id="editPhone" style="width:100%;padding:12px;background:#0f0f0f;border:1px solid #333;border-radius:10px;color:#fff;margin:6px 0 16px;">
+  <button onclick="saveProfile()" style="width:100%;padding:13px;background:#C9A227;color:#000;border:none;border-radius:12px;font-weight:800;">Save Changes</button>
+  <button onclick="closeSheet()" style="width:100%;padding:12px;background:transparent;color:#888;border:none;margin-top:6px;">Cancel</button>
+</div>
+
+<div id="personalDetailsSheet" class="sheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-radius:20px 20px 0 0;padding:20px;z-index:100;max-height:75vh;overflow:auto;">
+  <div style="width:40px;height:4px;background:#333;border-radius:4px;margin:0 auto 16px;"></div>
+  <h3 style="margin:0;">Personal Details</h3>
+  <div id="personalDetailsContent" style="margin-top:16px;line-height:2;color:#ccc;font-size:14px;"></div>
+  <button onclick="closeSheet()" style="width:100%;padding:12px;background:#222;color:#fff;border:none;border-radius:12px;margin-top:16px;">Close</button>
+</div>
+
+<div id="preferencesSheet" class="sheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-radius:20px 20px 0 0;padding:20px;z-index:100;max-height:75vh;overflow:auto;">
+  <div style="width:40px;height:4px;background:#333;border-radius:4px;margin:0 auto 16px;"></div>
+  <h3 style="margin:0;">Preferences</h3>
+  <div style="margin-top:16px;">
+    <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222;">Notifications <span id="notifToggle" onclick="toggleNotif()" style="color:#C9A227;font-weight:700;cursor:pointer;">ON</span></div>
+    <div style="padding:12px 0;">Preferred Area<br><select id="prefArea" onchange="savePreferences()" style="width:100%;padding:10px;background:#0f0f0f;color:#fff;border:1px solid #333;border-radius:10px;margin-top:8px;"><option>Choba</option><option>Aluu</option><option>Alakahia</option><option>Rumuosi</option></select></div>
+  </div>
+  <button onclick="closeSheet()" style="width:100%;padding:12px;background:#222;color:#fff;border:none;border-radius:12px;margin-top:16px;">Done</button>
+</div>
+
+<div id="helpSheet" class="sheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-radius:20px 20px 0 0;padding:20px;z-index:100;max-height:75vh;overflow:auto;">
+  <div style="width:40px;height:4px;background:#333;border-radius:4px;margin:0 auto 16px;"></div>
+  <h3 style="margin:0;">Help Center</h3>
+  <div style="margin-top:16px;">
+    <details style="padding:12px 0;border-bottom:1px solid #222;"><summary style="cursor:pointer;">How do I book an inspection?</summary><p style="color:#888;font-size:13px;">Go to any lodge, select a date, and tap Book Inspection. Your booking will appear under My Trips.</p></details>
+    <details style="padding:12px 0;border-bottom:1px solid #222;"><summary style="cursor:pointer;">How do I make payment?</summary><p style="color:#888;font-size:13px;">Payment is confirmed after inspection. Our agent will guide you through the secure payment process.</p></details>
+    <details style="padding:12px 0;"><summary style="cursor:pointer;">How do I contact a landlord?</summary><p style="color:#888;font-size:13px;">Each lodge page includes the landlord contact details and a message option.</p></details>
+  </div>
+  <button onclick="closeSheet()" style="width:100%;padding:12px;background:#222;color:#fff;border:none;border-radius:12px;margin-top:16px;">Close</button>
+  </div>
+  <div id="termsSheet" class="sheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-radius:20px 20px 0 0;padding:20px;z-index:100;max-height:75vh;overflow:auto;">
+  <div style="width:40px;height:4px;background:#333;border-radius:4px;margin:0 auto 16px;"></div>
+  <h3 style="margin:0;">Terms and Privacy</h3>
+  <p style="color:#ccc;font-size:13px;line-height:1.7;">LodgeLink connects students with verified landlords. Your personal information is kept private and is only shared with landlords after you confirm a booking. Inspection bookings are free to create. Payment is only made after inspection and confirmation. By using LodgeLink, you agree to provide accurate information and to respect landlord property during inspections.</p>
+  <button onclick="closeSheet()" style="width:100%;padding:12px;background:#222;color:#fff;border:none;border-radius:12px;margin-top:12px;">Close</button>
+</div>
+
+<div id="aboutSheet" class="sheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-radius:20px 20px 0 0;padding:20px;z-index:100;max-height:75vh;overflow:auto;">
+  <div style="width:40px;height:4px;background:#333;border-radius:4px;margin:0 auto 16px;"></div>
+  <h3 style="margin:0;">About LodgeLink</h3>
+  <p style="color:#ccc;font-size:13px;line-height:1.7;">LodgeLink is a trusted student housing platform for  Universities  area. We verify lodges and landlords, provide transparent pricing, and make inspection booking simple and reliable.</p>
+  <p style="color:#888;font-size:12px;">Version 1.0<br>support@lodgelink.com</p>
+  <button onclick="closeSheet()" style="width:100%;padding:12px;background:#222;color:#fff;border:none;border-radius:12px;margin-top:12px;">Close</button>
+</div>
+
+<!-- SMALL POPUP -->
+<div class="popup" id="popup">
+<button class="close" onclick="document.getElementById('popup').style.display='none'">✕</button>
+<h3 id="pTitle" style="margin:6px 0 2px">Lodge</h3>
+<p id="pPrice" style="color:#E8C766;font-weight:900">₦0</p>
+<p id="pDesc" style="font-size:12px;opacity:.7;margin:6px 0">More views of this SAME house — different rooms.</p>
+<div class="popup-grid" id="pGrid"></div>
+<a class="wbtn" href="#" style="margin-top:8px">Chat Landlord on WhatsApp</a>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+<div class="active" id="nav-home" onclick="showPage('home')"><svg width="30" height="30" viewBox="0 0 24 24" fill="#E8C766"><path d="M12 2L2 12h3v9h6v-6h2v6h6v-9h3L12 2z"/></svg>Home</div>
+<div id="nav-explore" onclick="showPage('explore')"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 2l2.5 5L12 12.5 9.5 10 12 7z"/></svg>Explore</div>
+<div id="nav-saved" onclick="showPage('saved')"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M12 21s-8-5-10-9.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 6.5C20 16 12 21 12 21z"/></svg>Saved</div>
+<div id="nav-trips" onclick="showPage('trips')"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M20 6h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v1H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 5h6v1H9V5zm11 14H4V8h16v11z"/></svg>Trips</div>
+<div id="nav-profile" onclick="showPage('profile')"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6c0 1-1 2-2 2H6c-1 0-2-1-2-2z"/></svg>Profile</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const firebaseConfig = { apiKey: "AIzaSyCryXBIWQkizIg4HyJL_CrJwJeHboc505g", authDomain: "lodge-link-1db89.firebaseapp.com", projectId: "lodge-link-1db89", storageBucket: "lodge-link-1db89.firebasestorage.app", messagingSenderId: "222298309120", appId: "1:222298309120:web:f2fd953fbba2124b428ee5", measurementId: "G-NDCR8H3PCQ" };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+onAuthStateChanged(auth, (user) => {
+  if(user){ let fn = user.displayName ? user.displayName.split(' ')[0] : 'Guest'; document.getElementById('welcome').innerHTML = 'Welcome back, '+fn+' 👋 Find your next lodge.'; document.getElementById('avatar').innerHTML = fn.charAt(0); }
+});
+  </script>
+  <script>
+// ===== NORMAL SCRIPT - showPage MUST be here, NOT in module =====
+const U = (id) => "https://images.unsplash.com/"+id+"?w=800";
+const lodges = [
+{t:"Neat Self-Contain - Downtown",p:"₦250,000 / year",a:"Downtown • Close to City Center",type:"Self-Contain",f:["Water","Light","Tiled","Fenced"],ext:U("photo-1545324418-cc1a3fa10c00"),int:U("photo-1522708323590-d24dbb6b0267"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["KITCHEN",U("photo-1556911220-bff31c812dba")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["LIVING ROOM 2",U("photo-1493809842364-78817add7ffb")]]},
+{t:"1 Bedroom Flat - City Center",p:"₦350,000 / year",a:"City Center • Close to Main Road",type:"1 Bedroom",f:["Water","Kitchen","Security"],ext:U("photo-1568605114967-8130f3a36994"),int:U("photo-1502672260266-1c1ef2d93688"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1565538810643-b5bdb714032a")],["BALCONY",U("photo-1600607687920-4e2a09cf159d")],["DINING",U("photo-1616486338812-3dadae4b4ace")]]},
+{t:"Single Room - University Area",p:"₦180,000 / year",a:"University Area • Student Friendly",type:"Single Room",f:["Water","Prepaid Meter"],ext:U("photo-1600585154340-be6161a56a0c"),int:U("photo-1560185007-cde436f6a4d0"),d:[["BEDROOM",U("photo-1595526114035-0d45ed16cfbf")],["STUDY CORNER",U("photo-1524758631624-e2822e304c36")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["COMPOUND",U("photo-1605146769289-440113cc3d00")]]},
+{t:"2 Bedroom Flat - Quiet Residential",p:"₦500,000 / year",a:"Quiet Residential • Peaceful Area",type:"2 Bedroom",f:["Water","Light","POP","Security"],ext:U("photo-1600596542815-ffad4c1539a9"),int:U("photo-1560185127-6ed189bf02f4"),d:[["BEDROOM 2",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["PARKING",U("photo-1500382017468-9049fed747ef")]]},
+{t:"Studio Apartment - Downtown",p:"₦280,000 / year",a:"Downtown • Near Mall",type:"Studio",f:["Water","Light","WiFi"],ext:U("photo-1600047509807-ba8f99d2cdde"),int:U("photo-1536376072261-38c75010e6c9"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556912167-f556f1f39fdf")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["VIEW",U("photo-1449844908441-8829872d2607")]]},
+{t:"Self-Contain - City Center",p:"₦300,000 / year",a:"City Center • Bus Stop Nearby",type:"Self-Contain",f:["Water","Tiled","Fenced"],ext:U("photo-1580587771525-78b9dba3b914"),int:U("photo-1560448204-e02f11c3d0e2"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["EXTERIOR 2",U("photo-1600585154526-990dced4db0d")]]},
+{t:"1 Bedroom - University Area",p:"₦220,000 / year",a:"University Area • Trek to School",type:"1 Bedroom",f:["Water","Prepaid Meter"],ext:U("photo-1570129477492-45c003edd2be"),int:U("photo-1493809842364-78817add7ffb"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556911220-e15b29be8c8f")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["SITTING ROOM",U("photo-1586023492125-27b2c045efd7")]]},
+{t:"2 Bedroom - Suburbs",p:"₦420,000 / year",a:"Suburbs • Family Area",type:"2 Bedroom",f:["Water","Light","Security","Parking"],ext:U("photo-1564013799919-ab600027ffc6"),int:U("photo-1616486338812-3dadae4b4ace"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["GARDEN",U("photo-1605146769289-440113cc3d00")]]},
+{t:"Single Room - Downtown",p:"₦150,000 / year",a:"Downtown • Market Close",type:"Single Room",f:["Water"],ext:U("photo-1592595896551-12b371d546d5"),int:U("photo-1595526114035-0d45ed16cfbf"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["KITCHEN",U("photo-1556911220-bff31c812dba")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["COMPOUND",U("photo-1449844908441-8829872d2607")]]},
+{t:"Studio - City Center",p:"₦320,000 / year",a:"City Center • Modern Building",type:"Studio",f:["Water","Light","WiFi","Lift"],ext:U("photo-1512917774080-9991f1c4c750"),int:U("photo-1536376072261-38c75010e6c9"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1565538810643-b5bdb714032a")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["POOL VIEW",U("photo-1600596542815-ffad4c1539a9")]]},
+{t:"Self-Contain - Quiet Residential",p:"₦270,000 / year",a:"Quiet Residential • Very Quiet",type:"Self-Contain",f:["Water","Light","Tiled"],ext:U("photo-1600585154340-be6161a56a0c"),int:U("photo-1586023492125-27b2c045efd7"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["BACKYARD",U("photo-1500382017468-9049fed747ef")]]},
+{t:"1 Bedroom - Suburbs",p:"₦310,000 / year",a:"Suburbs • Good Road",type:"1 Bedroom",f:["Water","Kitchen"],ext:U("photo-1600047509358-9dc75507daeb"),int:U("photo-1522708323590-d24dbb6b0267"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556912167-f556f1f39fdf")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["SITTING ROOM",U("photo-1493809842364-78817add7ffb")]]},
+{t:"2 Bedroom - Downtown",p:"₦550,000 / year",a:"Downtown • Luxury",type:"2 Bedroom",f:["Water","Light","POP","WiFi","Security"],ext:U("photo-1600607687939-ce8a6c25118c"),int:U("photo-1600210492486-724fe5c67fb0"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1556911220-e15b29be8c8f")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["BALCONY",U("photo-1600607687920-4e2a09cf159d")]]},
+{t:"Single Room - City Center",p:"₦170,000 / year",a:"City Center • Student Area",type:"Single Room",f:["Water","Prepaid Meter"],ext:U("photo-1605146769289-440113cc3d00"),int:U("photo-1595526114035-0d45ed16cfbf"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["STUDY",U("photo-1524758631624-e2822e304c36")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["STREET VIEW",U("photo-1449844908441-8829872d2607")]]},
+{t:"Studio - University Area",p:"₦240,000 / year",a:"University Area • Close to Gate",type:"Studio",f:["Water","WiFi"],ext:U("photo-1570129477492-45c003edd2be"),int:U("photo-1560185007-cde436f6a4d0"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["COMPOUND",U("photo-1600585154526-990dced4db0d")]]},
+{t:"Self-Contain - Suburbs",p:"₦260,000 / year",a:"Suburbs • Quiet Street",type:"Self-Contain",f:["Water","Light","Fenced"],ext:U("photo-1580587771525-78b9dba3b914"),int:U("photo-1560185127-6ed189bf02f4"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["GARDEN",U("photo-1500382017468-9049fed747ef")]]},
+{t:"1 Bedroom - Quiet Residential",p:"₦380,000 / year",a:"Quiet Residential • Family Friendly",type:"1 Bedroom",f:["Water","Kitchen","Security"],ext:U("photo-1564013799919-ab600027ffc6"),int:U("photo-1616486338812-3dadae4b4ace"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556912167-f556f1f39fdf")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["DINING",U("photo-1616486338812-3dadae4b4ace")]]},
+{t:"2 Bedroom - University Area",p:"₦400,000 / year",a:"University Area • Shareable",type:"2 Bedroom",f:["Water","Light","Security"],ext:U("photo-1600047509807-ba8f99d2cdde"),int:U("photo-1502672260266-1c1ef2d93688"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1565538810643-b5bdb714032a")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["BALCONY",U("photo-1600607687920-4e2a09cf159d")]]},
+{t:"Single Room - Suburbs",p:"₦140,000 / year",a:"Suburbs • Cheap & Good",type:"Single Room",f:["Water"],ext:U("photo-1592595896551-12b371d546d5"),int:U("photo-1493809842364-78817add7ffb"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["KITCHEN",U("photo-1556911220-bff31c812dba")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["YARD",U("photo-1449844908441-8829872d2607")]]},
+{t:"Studio - Quiet Residential",p:"₦290,000 / year",a:"Quiet Residential • Peaceful",type:"Studio",f:["Water","Light","WiFi"],ext:U("photo-1512917774080-9991f1c4c750"),int:U("photo-1536376072261-38c75010e6c9"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["VIEW",U("photo-1600585154526-990dced4db0d")]]},
+{t:"Self-Contain - Downtown Deluxe",p:"₦330,000 / year",a:"Downtown • New Building",type:"Self-Contain",f:["Water","Light","Tiled","WiFi"],ext:U("photo-1600585154340-be6161a56a0c"),int:U("photo-1586023492125-27b2c045efd7"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556911220-e15b29be8c8f")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["LOBBY",U("photo-1600607687939-ce8a6c25118c")]]},
+{t:"1 Bedroom - Downtown",p:"₦360,000 / year",a:"Downtown • Near Office",type:"1 Bedroom",f:["Water","Kitchen","Lift"],ext:U("photo-1545324418-cc1a3fa10c00"),int:U("photo-1522708323590-d24dbb6b0267"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["PARKING",U("photo-1500382017468-9049fed747ef")]]},
+{t:"2 Bedroom - City Center Deluxe",p:"₦580,000 / year",a:"City Center • Luxury Estate",type:"2 Bedroom",f:["Water","Light","POP","WiFi","Security","Lift"],ext:U("photo-1600596542815-ffad4c1539a9"),int:U("photo-1600210492486-724fe5c67fb0"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1556912167-f556f1f39fdf")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["POOL",U("photo-1600585154526-990dced4db0d")]]},
+  {t:"Single Room - Quiet Residential",p:"₦160,000 / year",a:"Quiet Residential • Safe",type:"Single Room",f:["Water","Prepaid Meter"],ext:U("photo-1570129477492-45c003edd2be"),int:U("photo-1595526114035-0d45ed16cfbf"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["STUDY",U("photo-1524758631624-e2822e304c36")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["GATE",U("photo-1449844908441-8829872d2607")]]},
+{t:"Studio - Suburbs",p:"₦230,000 / year",a:"Suburbs • New House",type:"Studio",f:["Water","WiFi"],ext:U("photo-1600047509358-9dc75507daeb"),int:U("photo-1560185007-cde436f6a4d0"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["FRONT VIEW",U("photo-1600585154526-990dced4db0d")]]},
+{t:"Self-Contain - City Center Luxury",p:"₦340,000 / year",a:"City Center • Modern",type:"Self-Contain",f:["Water","Light","Tiled","Security"],ext:U("photo-1580587771525-78b9dba3b914"),int:U("photo-1560448204-e02f11c3d0e2"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556911220-e15b29be8c8f")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["HALL",U("photo-1600607687939-ce8a6c25118c")]]},
+{t:"1 Bedroom - Suburbs Family",p:"₦320,000 / year",a:"Suburbs • Good for Family",type:"1 Bedroom",f:["Water","Kitchen","Parking"],ext:U("photo-1564013799919-ab600027ffc6"),int:U("photo-1616486338812-3dadae4b4ace"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["GARDEN",U("photo-1500382017468-9049fed747ef")]]},
+{t:"2 Bedroom - Suburbs Deluxe",p:"₦460,000 / year",a:"Suburbs • Spacious",type:"2 Bedroom",f:["Water","Light","POP","Security"],ext:U("photo-1600047509807-ba8f99d2cdde"),int:U("photo-1502672260266-1c1ef2d93688"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1565538810643-b5bdb714032a")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["BALCONY",U("photo-1600607687920-4e2a09cf159d")]]},
+{t:"Single Room - Downtown Cheap",p:"₦145,000 / year",a:"Downtown • Close to Market",type:"Single Room",f:["Water"],ext:U("photo-1592595896551-12b371d546d5"),int:U("photo-1493809842364-78817add7ffb"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["KITCHEN",U("photo-1556911220-bff31c812dba")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["STREET",U("photo-1449844908441-8829872d2607")]]},
+{t:"Studio - Downtown Premium",p:"₦350,000 / year",a:"Downtown • Premium Building",type:"Studio",f:["Water","Light","WiFi","Lift","Security"],ext:U("photo-1512917774080-9991f1c4c750"),int:U("photo-1536376072261-38c75010e6c9"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["ROOFTOP",U("photo-1600585154526-990dced4db0d")]]}
+];
+ // For Part 1, we use 15 lodges. Part 1B go add remaining 15 to make 30 - I go send am next so e no cut.
+let saved = JSON.parse(localStorage.getItem('lodgelink_saved')||'[]');
+function cardHTML(L,i){
+  let isSaved = saved.includes(i) ? 'saved' : '';
+  let heartIcon = saved.includes(i) ? '❤️' : '🤍';
+  return `<div class="card"><div class="imgs"><button class="heart ${isSaved}" onclick="toggleSave(${i},this)">${heartIcon}</button><div><span class="tag">EXTERIOR</span><img src="${L.ext}"></div><div><span class="tag">INTERIOR</span><img src="${L.int}"></div></div><div class="body"><div class="price">${L.p}</div><h3>${L.t}</h3><p>${L.a}</p><div class="fac">${L.f.map(x=>`<span>${x}</span>`).join("")}</div><a class="wbtn" href="#">Chat Landlord on WhatsApp</a><button class="dbtn" onclick="openPopup(${i})">View Details →</button></div></div>`;
+}
+function renderHome(){ document.getElementById('list').innerHTML = lodges.map((L,i)=>cardHTML(L,i)).join(""); }
+function renderSaved(){
+  if(saved.length===0){ document.getElementById('savedList').innerHTML = '<div class="card"><div class="body"><h3>You have not save any lodge yet</h3><p></p></div></div>'; return; }
+  document.getElementById('savedList').innerHTML = saved.map(i=>cardHTML(lodges[i],i)).join("");
+}
+function toggleSave(i,btn){
+  if(saved.includes(i)){ saved = saved.filter(x=>x!==i); } else { saved.push(i); }
+  localStorage.setItem('lodgelink_saved', JSON.stringify(saved));
+  renderHome(); renderSaved();
+}
+function toggleDrop(id){ let el=document.getElementById(id); let show = el.style.display=='block' ? 'none':'block'; document.querySelectorAll('.drop-menu').forEach(d=>d.style.display='none'); el.style.display=show; }
+function openPopup(i){ let L=lodges[i]; document.getElementById('pTitle').innerText=L.t; document.getElementById('pPrice').innerText=L.p; document.getElementById('pDesc').innerText=L.a+" • More views of this SAME house — different rooms, not the same 2 photos from card."; document.getElementById('pGrid').innerHTML = L.d.map(d=>`<div><span class="tag">${d[0]}</span><img src="${d[1]}"></div>`).join(""); document.getElementById('popup').style.display='block'; }
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('mainHeader').style.display = page==='home' ? '' : 'none';
+document.getElementById('welcome').style.display = page==='home' ? '' : 'none';
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));
+  document.getElementById('nav-'+page).classList.add('active');
+  if(page=='saved') renderSaved();
+  if(page=='trips') renderTrips();
+  window.scrollTo(0,0);
+  if(page=='profile') renderProfile();
+}
+let trips=[];
+try{trips=JSON.parse(localStorage.getItem('lodgelink_trips')||'[]')}catch(e){trips=[]}
+function renderTrips(){
+let el=document.getElementById('tripsList');
+if(!el)return;
+if(trips.length===0){el.innerHTML='<div class="card"><div class="body"><h3>No trips yet</h3><p>When you book inspection, e go show here.</p></div></div>';return;}
+let h="";
+trips.forEach((t,i)=>{h+='<div class="card"><div class="body"><h3>'+t.lodge+'</h3><p>'+t.name+' • '+t.date+' • '+t.phone+'</p><p style="color:#E8C766;font-weight:900">Status: '+t.status+'</p><button class="dbtn" onclick="cancelTrip('+i+')">Cancel Inspection</button></div></div>'});
+el.innerHTML=h;
+}
+function showToast(msg){
+let t=document.getElementById('toast');
+t.innerText=msg;
+t.style.display='block';
+setTimeout(()=>{t.style.display='none';},2500);
+}
+function bookTrip(){
+let l=document.getElementById('tripLodge').value.trim();
+let n=document.getElementById('tripName').value.trim();
+let d=document.getElementById('tripDate').value;
+let p=document.getElementById('tripPhone').value.trim();
+if(!l||!n||!d){showToast('Fill Lodge, Name and Date first');return;}
+trips.push({lodge:l,name:n,date:d,phone:p,status:'Booked - Waiting for Landlord'});
+localStorage.setItem('lodgelink_trips',JSON.stringify(trips));
+document.getElementById('tripLodge').value='';document.getElementById('tripName').value='';document.getElementById('tripDate').value='';document.getElementById('tripPhone').value='';
+renderTrips();showToast('Inspection booked ✅ Check below');
+    }
+    function cancelTrip(i){trips.splice(i,1);localStorage.setItem('lodgelink_trips',JSON.stringify(trips));renderTrips();}
+function openSheet(id){
+  document.querySelectorAll('.sheet').forEach(s=>s.style.display='none');
+  document.getElementById('sheetOverlay').style.display='block';
+  document.getElementById(id).style.display='block';
+  if(id==='editProfileSheet'){
+    let u=JSON.parse(localStorage.getItem('lodgeLinkUser')||'{}');
+    document.getElementById('editName').value=u.name||'';
+    document.getElementById('editPhone').value=u.phone||'';
+  }
+  if(id==='personalDetailsSheet'){
+    let u=JSON.parse(localStorage.getItem('lodgeLinkUser')||'{}');
+    document.getElementById('personalDetailsContent').innerHTML='<b>Name:</b> '+(u.name||'Guest User')+'<br><b>Email:</b> '+(u.email||'Not provided')+'<br><b>Phone:</b> '+(u.phone||'Not provided')+'<br><b>School:</b> University of Port Harcourt';
+  }
+}
+function closeSheet(){
+  document.querySelectorAll('.sheet').forEach(s=>s.style.display='none');
+  document.getElementById('sheetOverlay').style.display='none';
+}
+function saveProfile(){
+  let name=document.getElementById('editName').value.trim();
+  let phone=document.getElementById('editPhone').value.trim();
+  if(!name){showToast('Please enter your full name');return;}
+  let u=JSON.parse(localStorage.getItem('lodgeLinkUser')||'{}');
+  u.name=name; u.phone=phone;
+  localStorage.setItem('lodgeLinkUser',JSON.stringify(u));
+  renderProfile(); closeSheet(); showToast('Profile updated successfully');
+}
+function toggleNotif(){
+  let el=document.getElementById('notifToggle');
+  let on=el.innerText==='ON';
+  el.innerText=on?'OFF':'ON';
+  el.style.color=on?'#888':'#C9A227';
+  localStorage.setItem('notifPref',on?'OFF':'ON');
+}
+function savePreferences(){
+  localStorage.setItem('prefArea',document.getElementById('prefArea').value);
+}
+function renderProfile(){
+  let saved=JSON.parse(localStorage.getItem('lodgelink_saved')||localStorage.getItem('savedLodges')||'[]');
+  let trips=JSON.parse(localStorage.getItem('lodgelink_trips')||localStorage.getItem('trips')||'[]');
+  document.getElementById('profileSavedCount').innerText=saved.length;
+  document.getElementById('profileTripsCount').innerText=trips.length;
+ 
+  let user=JSON.parse(localStorage.getItem('lodgeLinkUser')||'null');
+  let badge=document.getElementById('profileBadge');
+  if(user && user.name){
+    document.getElementById('profileName').innerText=user.name;
+    document.getElementById('profileAvatar').innerText=user.name[0].toUpperCase();
+    if(badge){badge.innerText='Verified Member';badge.style.background='#1a2a1a';badge.style.color='#4ade80';}
+  } else {
+    if(badge){badge.innerText='Guest Account';badge.style.background='#222';badge.style.color='#aaa';}
+  }
+}
+renderHome(); renderSaved();
+</script>
+<!-- AUTH PAGE - LOGIN + SIGN UP - LODGELINK LUXURY STYLE -->
+<div id="authPage" class="page" ...>
+
+  <!-- TOP IMAGE -->
+  <div style="position:relative; height:280px; overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80" style="width:100%; height:100%; object-fit:cover;">
+    <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.95));"></div>
+
+    <!-- LOGO -->
+    <div style="position:absolute; top:40px; left:0; right:0; text-align:center;">
+      <div style="font-size:32px; color:#E8B84B;">⌂</div>
+      <div style="font-size:28px; font-weight:800; letter-spacing:4px;">LODGE<span style="color:#E8B84B;">LINK</span></div>
+      <div style="font-size:11px; letter-spacing:3px; color:#aaa; margin-top:4px;">FIND YOUR PERFECT LODGE</div>
+    </div>
+  </div>
+  
+  <!-- FORM AREA -->
+  <div style="padding:24px 24px 40px; margin-top:-20px; position:relative;">
+
+    <!-- TABS -->
+    <div style="display:flex; background:#1a1a1a; border-radius:30px; padding:4px; margin-bottom:24px;">
+      <button id="loginTab" onclick="switchAuth('login')" style="flex:1; padding:12px; border:none; border-radius:25px; background:#E8B84B; color:#000; font-weight:700; font-size:14px;">Log In</button>
+      <button id="signupTab" onclick="switchAuth('signup')" style="flex:1; padding:12px; border:none; border-radius:25px; background:transparent; color:#fff; font-weight:700; font-size:14px;">Sign Up</button>
+    </div>
+
+    <h2 id="authTitle" style="font-size:26px; font-weight:800; margin:0 0 6px;">Welcome Back</h2>
+    <p id="authSubtitle" style="color:#999; font-size:14px; margin:0 0 24px;">Log in to continue to LodgeLink</p>
+
+    <!-- NAMES - ONLY FOR SIGN UP -->
+    <div id="nameField" style="display:none;">
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px; color:#ccc;">First Name</label>
+        <input id="authFirstName" type="text" placeholder="Enter your first name" style="width:100%; padding:14px 16px; margin-top:8px; background:#1a1a1a; border:1px solid #333; border-radius:12px; color:#fff; font-size:15px; outline:none; box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px; color:#ccc;">Middle Name</label>
+        <input id="authMiddleName" type="text" placeholder="Enter your middle name (optional)" style="width:100%; padding:14px 16px; margin-top:8px; background:#1a1a1a; border:1px solid #333; border-radius:12px; color:#fff; font-size:15px; outline:none; box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px; color:#ccc;">Surname</label>
+        <input id="authSurname" type="text" placeholder="Enter your surname" style="width:100%; padding:14px 16px; margin-top:8px; background:#1a1a1a; border:1px solid #333; border-radius:12px; color:#fff; font-size:15px; outline:none; box-sizing:border-box;">
+      </div>
+    </div>
+
+    <!-- PHONE -->
+    <div style="margin-bottom:16px;">
+      <label style="font-size:13px; color:#ccc;">Phone Number</label>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <div style="background:#1a1a1a; border:1px solid #333; border-radius:12px; padding:14px 12px; font-size:15px; color:#fff;">🇳🇬 +234</div>
+        <input id="authPhone" type="tel" placeholder="803 123 4567" style="flex:1; padding:14px 16px; background:#1a1a1a; border:1px solid #333; border-radius:12px; color:#fff; font-size:15px; outline:none;">
+      </div>
+    </div>
+
+    <!-- PASSWORD -->
+    <div style="margin-bottom:8px;">
+      <label style="font-size:13px; color:#ccc;">Password</label>
+      <div style="position:relative; margin-top:8px;">
+        <input id="authPass" type="password" placeholder="Enter password" style="width:100%; padding:14px 16px; padding-right:48px; background:#1a1a1a; border:1px solid #333; border-radius:12px; color:#fff; font-size:15px; outline:none; box-sizing:border-box;">
+        <span onclick="toggleAuthPass()" style="position:absolute; right:16px; top:14px; color:#999; cursor:pointer;">👁️</span>
+      </div>
+    </div>
+
+    <!-- FORGOT - ONLY FOR LOGIN -->
+    <div id="forgotRow" style="text-align:right; margin-bottom:20px;">
+      <span onclick="alert('Password reset coming soon')" style="color:#E8B84B; font-size:13px; cursor:pointer;">Forgot Password?</span>
+    </div>
+
+    <!-- MAIN BUTTON -->
+    <button id="authBtn" onclick="handleAuth()" style="width:100%; padding:16px; background:#E8B84B; color:#000; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer;">Log In</button>
+
+    <!-- OR -->
+    <div style="display:flex; align-items:center; gap:12px; margin:24px 0;">
+      <div style="flex:1; height:1px; background:#333;"></div>
+      <span style="color:#999; font-size:12px;">OR</span>
+      <div style="flex:1; height:1px; background:#333;"></div>
+    </div>
+
+    <!-- GOOGLE -->
+    <button onclick="continueWithGoogle()" style="width:100%; padding:14px; background:#fff; color:#000; border:none; border-radius:12px; font-size:15px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer;">
+      <span style="font-size:18px; font-weight:800; color:#4285F4;">G</span> Continue with Google
+    </button>
+
+    <p style="text-align:center; color:#999; font-size:13px; margin-top:24px;">By continuing, you agree to our <span style="color:#E8B84B;">Terms</span> and <span style="color:#E8B84B;">Privacy Policy</span></p>
+
+  </div>
+</div>
+
+<script>
+let authMode = 'login';
+  function switchAuth(mode){
+  authMode = mode;
+  const loginTab = document.getElementById('loginTab');
+  const signupTab = document.getElementById('signupTab');
+  const nameField = document.getElementById('nameField');
+  const forgotRow = document.getElementById('forgotRow');
+  const title = document.getElementById('authTitle');
+  const subtitle = document.getElementById('authSubtitle');
+  const btn = document.getElementById('authBtn');
+
+  if(mode === 'login'){
+    loginTab.style.background = '#E8B84B';
+    loginTab.style.color = '#000';
+    signupTab.style.background = 'transparent';
+    signupTab.style.color = '#fff';
+    nameField.style.display = 'none';
+    forgotRow.style.display = 'block';
+    title.textContent = 'Welcome Back';
+    subtitle.textContent = 'Log in to continue to LodgeLink';
+    btn.textContent = 'Log In';
+  } else {
+    signupTab.style.background = '#E8B84B';
+    signupTab.style.color = '#000';
+    loginTab.style.background = 'transparent';
+    loginTab.style.color = '#fff';
+    nameField.style.display = 'block';
+    forgotRow.style.display = 'none';
+    title.textContent = 'Create Account';
+    subtitle.textContent = 'Join LodgeLink to find your perfect lodge';
+    btn.textContent = 'Create Account';
+  }
+}
+
+function toggleAuthPass(){
+  const p = document.getElementById('authPass');
+  p.type = p.type === 'password' ? 'text' : 'password';
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function(){ t.style.display = 'none'; }, 3000);
+}
+
+function handleAuth(){
+  const phone = document.getElementById('authPhone').value.trim();
+  const pass = document.getElementById('authPass').value.trim();
+  const firstName = document.getElementById('authFirstName').value.trim();
+  const middleName = document.getElementById('authMiddleName').value.trim();
+  const surname = document.getElementById('authSurname').value.trim();
+  const fullName = (firstName + ' ' + middleName + ' ' + surname).replace(/\s+/g,' ').trim();
+
+  if(!phone || !pass){ alert('Please enter phone number and password'); return; }
+  if(authMode === 'signup' && (!firstName || !surname)){
+    alert('Please enter your First Name and Surname');
+    return;
+  }
+
+  // For login, use saved name if exists, else use phone
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem('lodgelink_user') || 'null'); }catch(e){}
+
+  const user = {
+    firstName: authMode === 'signup' ? firstName : (saved ? saved.firstName || '' : ''),
+    middleName: authMode === 'signup' ? middleName : (saved ? saved.middleName || '' : ''),
+    surname: authMode === 'signup' ? surname : (saved ? saved.surname || '' : ''),
+    name: authMode === 'signup' ? fullName : (saved ? saved.name || 'User' : 'User'),
+    phone: phone
+  };
+
+  localStorage.setItem('lodgelink_user', JSON.stringify(user));
+  localStorage.setItem('lodgelink_user_name', user.name);
+
+  showToast(authMode === 'signup' ? 'Account created! Welcome ' + firstName : 'Welcome back!');
+  if(typeof showPage === 'function') showPage('home');
+  if(typeof renderProfile === 'function') renderProfile();
+}
+
+// --- FIREBASE GOOGLE LOGIN ---
+const firebaseConfig = {
+  apiKey: "AIzaSyCryXBIWQkizIg4HyJL_CrJwJeHboc505g",
+  authDomain: "lodge-link-1db89.firebaseapp.com",
+  projectId: "lodge-link-1db89",
+  storageBucket: "lodge-link-1db89.firebasestorage.app",
+  messagingSenderId: "222298309120",
+  appId: "1:222298309120:web:2769d6b7e77b462b428ee5",
+  measurementId: "G-PGXVRKEVLZ"
+};
+
+if(typeof firebase !== 'undefined' && !firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
+}
+const auth = (typeof firebase !== 'undefined') ? firebase.auth() : null;
+const googleProvider = (typeof firebase !== 'undefined') ? new firebase.auth.GoogleAuthProvider() : null;
+
+function continueWithGoogle(){
+  if(!auth){ alert('Firebase not loaded. Add the 2 Firebase scripts in <head>'); return; }
+  const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  if(isMobile){ auth.signInWithRedirect(googleProvider); return; }
+
+  auth.signInWithPopup(googleProvider)
+    .then((result) => {
+      const u = result.user;
+      // Split Google name into first / middle / surname
+      const parts = (u.displayName || 'User').trim().split(/\s+/);
+      const fName = parts[0] || 'User';
+      const sName = parts.length > 1 ? parts[parts.length-1] : '';
+      const mName = parts.length > 2 ? parts.slice(1, -1).join(' ') : '';
+  const savedUser = {
+        firstName: fName,
+        middleName: mName,
+        surname: sName,
+        name: u.displayName || 'User',
+        email: u.email || '',
+        photo: u.photoURL || '',
+        phone: u.phoneNumber || '',
+        uid: u.uid
+      };
+      localStorage.setItem('lodgelink_user', JSON.stringify(savedUser));
+      localStorage.setItem('lodgelink_user_name', savedUser.name);
+      alert('Welcome ' + savedUser.name + '!');
+      if(typeof showPage === 'function') showPage('home');
+      if(typeof renderProfile === 'function') renderProfile();
+    })
+    .catch((error) => {
+      alert('Google Sign-In failed: ' + error.message);
+    });
+}
+
+if(auth){
+  auth.getRedirectResult().then((result) => {
+    if(result && result.user){
+      const u = result.user;
+      const parts = (u.displayName || 'User').trim().split(/\s+/);
+      const savedUser = {
+        firstName: parts[0] || 'User',
+        middleName: parts.length > 2 ? parts.slice(1, -1).join(' ') : '',
+        surname: parts.length > 1 ? parts[parts.length-1] : '',
+        name: u.displayName || 'User',
+        email: u.email || '',
+        photo: u.photoURL || '',
+        phone: u.phoneNumber || '',
+        uid: u.uid
+      };
+      localStorage.setItem('lodgelink_user', JSON.stringify(savedUser));
+      localStorage.setItem('lodgelink_user_name', savedUser.name);
+      if(typeof showPage === 'function') showPage('home');
+      if(typeof renderProfile === 'function') renderProfile();
+    }
+  }).catch((e) => console.log(e));
+}
+</script>
+<script>
+    localStorage.removeItem('lodgelink_user');
+// Show Login first if user has not logged in yet
+window.addEventListener('load', function(){
+  const savedUser = localStorage.getItem('lodgelink_user');
+  if(!savedUser){
+    showPage('auth');
+  } else {
+    showPage('home');
+  }
+});
+</script>
+<div id="toast" style="display:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#E8B84B; color:#000; padding:12px 20px; border-radius:25px; font-size:14px; font-weight:600; z-index:9999; box-shadow:0 4px 20px rgba(0,0,0,0.4); white-space:nowrap;"></div>
+
+</body>
+</html>
