@@ -525,8 +525,16 @@ let authMode = 'login';
 }
 
 function toggleAuthPass(){
-  const p = document.getElementById('authPass');
-  p.type = p.type === 'password' ? 'text' : 'password';
+ const p = document.getElementById('authPass');
+ const icon = document.getElementById('eyeIcon');
+ if(!p) return;
+ if(p.type === 'password'){
+  p.type = 'text';
+  if(icon) icon.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ } else {
+  p.type = 'password';
+  if(icon) icon.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+ }
 }
 
 function showToast(msg){
