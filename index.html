@@ -562,7 +562,7 @@ function handleAuth(){
 
   // For login, use saved name if exists, else use phone
   let saved = null;
-  try{ saved = JSON.parse(localStorage.getItem('lodgelink_user') || 'null'); }catch(e){}
+  try{ saved = JSON.parse(localStorage.getItem('lodgeLinkUser') || 'null'); }catch(e){}
 
   const user = {
     firstName: authMode === 'signup' ? firstName : (saved ? saved.firstName || '' : ''),
