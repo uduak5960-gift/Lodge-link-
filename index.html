@@ -572,8 +572,8 @@ function handleAuth(){
     phone: phone
   };
 
-  localStorage.setItem('lodgelink_user', JSON.stringify(user));
-  localStorage.setItem('lodgelink_user_name', user.name);
+  localStorage.setItem('lodgeLinkUser', JSON.stringify(user));
+  localStorage.setItem('lodgeLinkUser_name', user.name);
 
   showToast(authMode === 'signup' ? 'Account created! Welcome ' + firstName : 'Welcome back!');
   if(typeof showPage === 'function') showPage('home');
