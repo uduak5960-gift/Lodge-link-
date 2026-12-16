@@ -646,8 +646,8 @@ if(auth){
         phone: u.phoneNumber || '',
         uid: u.uid
       };
-      localStorage.setItem('lodgelink_user', JSON.stringify(savedUser));
-      localStorage.setItem('lodgelink_user_name', savedUser.name);
+     localStorage.setItem('lodgeLinkUser', JSON.stringify(savedUser));
+     localStorage.setItem('lodgeLinkUser_name',  savedUser.name);
       if(typeof showPage === 'function') showPage('home');
       if(typeof renderProfile === 'function') renderProfile();
     }
@@ -655,16 +655,14 @@ if(auth){
 }
 </script>
 <script>
-
-// Show Login first if user has not logged in yet
-window.addEventListener('load', function(){
-  const savedUser = localStorage.getItem('lodgelink_user');
-  if(!savedUser){
-    showPage('auth');
-  } else {
-    showPage('home');
-  }
+ window.addEventListener('load', function(){
+const savedUser = localStorage.getItem('lodgeLinkUser');
+if(savedUser)
+  showPage('home');
+else
+  showPage('auth');
 });
+
 </script>
 <div id="toast" style="display:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#E8B84B; color:#000; padding:12px 20px; border-radius:25px; font-size:14px; font-weight:600; z-index:9999; box-shadow:0 4px 20px rgba(0,0,0,0.4); white-space:nowrap;"></div>
 
